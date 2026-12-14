@@ -94,3 +94,8 @@ Everything else is in `docs/BACKLOG.md`.
 ## Keeping this file useful
 
 At the end of each working session update Status and Known issues, add or update an ADR for each real decision, refresh "Last verified", and commit. Keep this file near two pages; move detail into ADRs or the backlog. The long post-mortem and the stage 2 review files are archives, not current state: do not load them into assistant sessions.
+
+
+## Shared-file log
+
+2026-12-13 | planned | pyproject.toml, ci.yml, requirements | import-linter boundary check (two-session pack, amendment A); built by session 2; both sessions assume it exists | session 1 keeps stage 2 imports inside the rules
