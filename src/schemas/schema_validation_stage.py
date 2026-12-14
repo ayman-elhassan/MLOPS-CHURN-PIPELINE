@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
 
 class ViolationCode(str, Enum):
@@ -66,3 +67,15 @@ def check_header_contract(
             extra_columns.append(column)
 
     return tuple(violations), tuple(extra_columns)
+
+
+@dataclass(frozen=True)
+class SchemaValidationInput:
+    """Everything stage 2 needs to check one file's header.
+
+    Owned by this stage: pipeline.py adapts the outside world into this shape,
+    so the stage never imports the config models or ingestion (ADR 0007 §2).
+    """
+
+    path: Path
+    required_columns: tuple[str, ...]
