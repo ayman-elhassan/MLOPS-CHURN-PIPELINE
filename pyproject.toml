@@ -27,3 +27,35 @@ target-version = "py312"
 
 [tool.coverage.report]
 skip_empty = true
+
+[tool.importlinter]
+root_package = "src"
+
+[[tool.importlinter.contracts]]
+name = "Stages do not import each other"
+type = "independence"
+modules = [
+    "src.ingestion",
+    "src.schemas",
+    "src.data_quality_stage",
+    "src.processing",
+    "src.feature_engineering_stage",
+    "src.splitting_stage",
+    "src.training_stage",
+    "src.evaluation",
+]
+
+[[tool.importlinter.contracts]]
+name = "Stages do not import the orchestrator or config"
+type = "forbidden"
+source_modules = [
+    "src.ingestion",
+    "src.schemas",
+    "src.data_quality_stage",
+    "src.processing",
+    "src.feature_engineering_stage",
+    "src.splitting_stage",
+    "src.training_stage",
+    "src.evaluation",
+]
+forbidden_modules = ["src.pipelines", "src.config"]
